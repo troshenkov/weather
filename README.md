@@ -28,9 +28,15 @@ This is a simple weather application that fetches and displays weather data base
    ```bash
    git clone https://github.com/troshenkov/weather.git
 
-1. Add your OpenWeatherMap API key in the environment variables or the script file where the weather API URL is used.
+   ```
 
-2. Set up the project on a local server or open the HTML file directly in a browser to view the app in action.
+2. Give the app your OpenWeatherMap API key. **Never write the key in a file that is in git.**
+
+   - **Recommended:** set the environment variable `OPENWEATHER_API_KEY` and run `crontab/json.sh` (Linux) or `crontab/json.bat` (Windows) on a schedule. Set the output path in the script to `html/json/weather.json`. The page reads that file, so the key never reaches the browser.
+   - **Local screen only:** copy `html/javascript/config.example.js` to `config.js` and put the key there. Anyone who can open the page can read this key.
+   - **React version:** copy `React/weather-app/.env.example` to `.env.local`. This key is also visible in the browser.
+
+3. Open `html/` through a local web server, for example `cd html && python3 -m http.server 8000`, then `http://localhost:8000`. Opening the file directly does not work, because browsers block reading the weather file.
 
 ## Real-World Use Case
 

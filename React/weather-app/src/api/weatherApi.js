@@ -1,6 +1,7 @@
 import axios from 'axios';
 
-const API_KEY = 'YOUR_API_KEY'; // Replace with your OpenWeatherMap API key
+// Set in .env.local, which is not in git (see .env.example).
+const API_KEY = process.env.REACT_APP_OPENWEATHER_API_KEY;
 const BASE_URL = 'https://api.openweathermap.org/data/2.5/weather';
 
 export const fetchWeatherData = async (city) => {

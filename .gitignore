@@ -1,0 +1,13 @@
+# Keys and local settings
+.env
+.env.*
+!.env.example
+html/javascript/config.js
+
+# Created while running
+*.log
+nginx_service/log/
+
+# React
+node_modules/
+React/weather-app/build/
