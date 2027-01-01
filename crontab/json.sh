@@ -34,7 +34,7 @@
 # 6. Set up a cron job to run it every 10 minutes by adding the following to crontab:
 #    */10 * * * * /path/to/json.sh
 #
-# Author: Dmitry Troshenkov (REMOVED_EMAIL)
+# Author: Dmitry Troshenkov
 # ===================================================================
 
 # Global API Key (Ensure it's set as an environment variable for security)
@@ -75,10 +75,10 @@ fi
 # Fetch weather data based on the selected method
 if [ "$USE_COORDS" = true ]; then
     echo "Fetching weather data for coordinates: Latitude=$LAT, Longitude=$LON..."
-    wget -q "http://api.openweathermap.org/data/2.5/weather?lat=$LAT&lon=$LON&appid=$API_KEY&units=$UNITS&lang=$LANG" -O "$OUTPUT_FILE"
+    wget -q "https://api.openweathermap.org/data/2.5/weather?lat=$LAT&lon=$LON&appid=$API_KEY&units=$UNITS&lang=$LANG" -O "$OUTPUT_FILE"
 elif [ "$USE_LOCATION" = true ]; then
     echo "Fetching weather data for location: City=$CITY, State=$STATE, Country=$COUNTRY..."
-    wget -q "http://api.openweathermap.org/data/2.5/weather?q=$CITY,$STATE,$COUNTRY&appid=$API_KEY&units=$UNITS&lang=$LANG" -O "$OUTPUT_FILE"
+    wget -q "https://api.openweathermap.org/data/2.5/weather?q=$CITY,$STATE,$COUNTRY&appid=$API_KEY&units=$UNITS&lang=$LANG" -O "$OUTPUT_FILE"
 else
     echo "Error: No valid method (coordinates or location) selected."
     exit 1

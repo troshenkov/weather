@@ -6,7 +6,6 @@
  *              sunrise, sunset, humidity, and wind speed. It also changes the background image based on the time of day.
  * 
  * @author Dmitry Troshenkov
- * @contact REMOVED_EMAIL
  * @organization Centre.MEDIA
  * 
  * @dependencies:
@@ -15,14 +14,16 @@
  * - Weather Icons (https://erikflowers.github.io/weather-icons/)
  * 
  * @constants:
- * - WEATHER_API_KEY: Your OpenWeatherMap API key (replace "your_api_key_here" with your actual key).
+ * - WEATHER_API_KEY: Comes from config.js, which is not in git. Never write a key in this file.
+ * - LOCAL_WEATHER_URL: Weather file saved by crontab/json.sh or json.bat. Used when there is no key.
  * - LOCATION_API_URL: URL for fetching the user's location using the IPInfo API.
  * - WEATHER_API_BASE_URL: Base URL for fetching weather data from OpenWeatherMap.
  * - BACKGROUND_COLORS: Object defining background colors for different times of the day.
  * - DAY_IMAGE / NIGHT_IMAGE: URLs for the background images for day and night.
  * 
  * @usage:
- * 1. Replace `WEATHER_API_KEY` with your OpenWeatherMap API key.
+ * 1. Run crontab/json.sh or json.bat on a schedule, so the key stays on the server (recommended),
+ *    or copy config.example.js to config.js and put your key there (local screens only).
  * 2. Ensure the required APIs (OpenWeatherMap and IPInfo) are accessible.
  * 3. Include this script in your HTML file:
  *    <script src="javascript/weather.js"></script>
@@ -73,7 +74,8 @@ const weatherIcons = {
 // Constants
 const LOCATION_API_URL = "https://ipinfo.io/json";
 const WEATHER_API_BASE_URL = "https://api.openweathermap.org/data/2.5/weather";
-const WEATHER_API_KEY = "your_api_key_here";
+const WEATHER_API_KEY = window.WEATHER_CONFIG?.apiKey || "";
+const LOCAL_WEATHER_URL = "json/weather.json";
 const BACKGROUND_COLORS = {
   morning: "#FFD700", // Gold
   afternoon: "#87CEEB", // Light Blue
@@ -105,8 +107,10 @@ async function getData(url) {
  */
 async function init() {
   try {
-    const locationData = await getLocation();
-    setLocation(locationData);
+    if (WEATHER_API_KEY) {
+      const locationData = await getLocation();
+      setLocation(locationData);
+    }
 
     const weatherData = await getWeatherData();
     setWeather(weatherData);
@@ -144,12 +148,14 @@ function setLocation(locationData) {
 }
 
 /**
- * @summary Fetches weather data for the user's location.
+ * @summary Fetches weather data: from the local file, or from the API when config.js has a key.
  * @returns {Promise<object>} - Resolves to weather data.
  */
 async function getWeatherData() {
-  const weatherApiUrl = `${WEATHER_API_BASE_URL}?q=${city}&appid=${WEATHER_API_KEY}&units=imperial&lang=en`;
-  // const weatherApiUrl = `http://localhost/json/weather.json`;
+  if (!WEATHER_API_KEY) {
+    return await getData(LOCAL_WEATHER_URL);
+  }
+  const weatherApiUrl = `${WEATHER_API_BASE_URL}?q=${encodeURIComponent(city)}&appid=${WEATHER_API_KEY}&units=imperial&lang=en`;
   return await getData(weatherApiUrl);
 }
 

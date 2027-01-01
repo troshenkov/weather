@@ -29,7 +29,7 @@
 ::
 :: 5. Save this script as json.bat and run it.
 ::
-:: Author: Dmitry Troshenkov (REMOVED_EMAIL)
+:: Author: Dmitry Troshenkov
 :: ===================================================================
 
 :: Load API Key from environment variables
@@ -76,11 +76,11 @@ if "%USE_COORDS%"=="false" if "%USE_LOCATION%"=="false" (
 :: Fetch weather data based on the selected method
 if "%USE_COORDS%"=="true" (
     echo Fetching weather data for coordinates: Latitude=%LAT%, Longitude=%LON%...
-    D:\path\to\wget64.exe "http://api.openweathermap.org/data/2.5/weather?lat=%LAT%&lon=%LON%&appid=%API_KEY%&units=%UNITS%&lang=%LANG%" -O "%OUTPUT_FILE%"
+    D:\path\to\wget64.exe "https://api.openweathermap.org/data/2.5/weather?lat=%LAT%&lon=%LON%&appid=%API_KEY%&units=%UNITS%&lang=%LANG%" -O "%OUTPUT_FILE%"
 
 ) else if "%USE_LOCATION%"=="true" (
     echo Fetching weather data for location: City=%CITY%, State=%STATE%, Country=%COUNTRY%...
-    D:\path\to\wget64.exe "http://api.openweathermap.org/data/2.5/weather?q=%CITY%,%STATE%,%COUNTRY%&appid=%API_KEY%&units=%UNITS%&lang=%LANG%" -O "%OUTPUT_FILE%"
+    D:\path\to\wget64.exe "https://api.openweathermap.org/data/2.5/weather?q=%CITY%,%STATE%,%COUNTRY%&appid=%API_KEY%&units=%UNITS%&lang=%LANG%" -O "%OUTPUT_FILE%"
 )
 
 :: Verify if the request was successful
